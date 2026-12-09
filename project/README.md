@@ -70,4 +70,4 @@ python -m pytest -v
 
 - **학번 · 이름**: 2026100712 한규영
 - **AI 도구**: GitHub Copilot, Gemini
-- AI를 코드 검토와 수정, 테스트 작성에 활용했습니다. 확인 가능한 전체 요청과 단계별 작업 내용을 정리한 프롬프트 기록은 [prompts.md](prompts.md)에 있습니다. 개인 회고는 [reflection.md](reflection.md)를 참고하세요.
+- AI를 코드 검토와 수정, 테스트 작성에 활용했습니다. 확인 가능한 전체 요청과 단계별 작업 내용을 정리한 프롬프트 기록은 [prompts.md](prompts.md)에 있습니다. 개인 회고는 [reflection.md](reflection.md)에 있습니다.
