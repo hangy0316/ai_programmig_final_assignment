@@ -22,12 +22,12 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            값 = int(원값.replace(",", ""))
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
 
-        if 값 < 0 or 값 >= 설정["최댓값"]:
+        if 값 < 0 or 값 > 설정["최댓값"]:
             버림["범위 밖"] += 1
             continue
 
