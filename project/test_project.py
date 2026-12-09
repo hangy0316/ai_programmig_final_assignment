@@ -1,7 +1,8 @@
+import csv
 from pathlib import Path
 
 import config
-from main import 정제, 읽기
+from main import 내보내기, 정제, 읽기
 
 
 설정 = {
@@ -50,3 +51,22 @@ def test_배달주문_데이터의_정제_건수가_명세와_일치한다():
 
     assert len(남김) == 101
     assert 버림 == {"수치가 비어 있음": 4, "숫자가 아님": 0, "범위 밖": 0}
+
+
+def test_내보내기_분류별_집계를_저장한다(tmp_path):
+    경로 = tmp_path / "결과.csv"
+    남김 = [
+        ("2026-01-01", "A", 30),
+        ("2026-01-02", "B", 50),
+        ("2026-01-03", "A", 40),
+    ]
+
+    내보내기(남김, 설정, 경로)
+
+    with 경로.open(encoding="utf-8-sig", newline="") as f:
+        결과 = list(csv.reader(f))
+    assert 결과 == [
+        ["분류", "합계", "건수", "최댓값", "단위"],
+        ["A", "70", "2", "40", "원"],
+        ["B", "50", "1", "50", "원"],
+    ]

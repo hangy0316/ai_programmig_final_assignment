@@ -76,6 +76,21 @@ def 분석하고_출력하기(남김, 설정):
         print("\n전체 평균: 분석할 행이 없습니다")
 
 
+def 내보내기(남김, 설정, 경로):
+    결과 = 집계(남김)
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["분류", "합계", "건수", "최댓값", "단위"])
+        for 분류 in 정렬된_분류(결과, "합계"):
+            writer.writerow([
+                분류,
+                결과[분류]["합계"],
+                결과[분류]["건수"],
+                결과[분류]["최댓값"],
+                설정["단위"],
+            ])
+
+
 def main():
     도메인 = config.설정()
     print("=== %s 분석 ===" % 도메인["이름"])
@@ -90,6 +105,11 @@ def main():
         sum(버림.values()),
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
     분석하고_출력하기(남김, 도메인)
+
+    결과_경로 = Path(__file__).resolve().parent / "output" / ("%s_분석.csv" % 도메인["이름"])
+    결과_경로.parent.mkdir(exist_ok=True)
+    내보내기(남김, 도메인, 결과_경로)
+    print("결과 파일: %s" % 결과_경로)
 
 
 if __name__ == "__main__":
